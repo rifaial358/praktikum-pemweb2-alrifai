@@ -11,9 +11,21 @@
     <h1>CV Melca Group</h1>
     <p>Pencatatan transaksi pasir dan kerikil</p>
   </header>
-  <main>
-    <h2>Transaksi</h2>
-    <p>Belum ada transaksi.</p>
+   <main>
+    <h2>Tambah Transaksi</h2>
+    <form id="form">
+      <select id="jenis">
+        <option>Penjualan</option>
+        <option>Pengeluaran</option>
+      </select>
+      <input id="ket" placeholder="Keterangan, contoh: Pasir 1 truk" required>
+      <input id="jumlah" type="number" min="1" placeholder="Jumlah (Rp)" required>
+      <button>Simpan</button>
+    </form>
+    <h2>Daftar Transaksi</h2>
+    <ul id="daftar"></ul>
+    <h3>Uang bersih: <span id="total"></span></h3>
   </main>
+  <script src="script.js"></script>
 </body>
 </html>
