@@ -2,7 +2,7 @@
 
 - Nama: AL RIFAI
 - NIM: 2002066
-- Kelas: [isi kelasmu]
+- Kelas: 3A
 
 ## Deskripsi
 Halaman web untuk mencatat penjualan dan pengeluaran. Data yang dipakai hanya data contoh.
