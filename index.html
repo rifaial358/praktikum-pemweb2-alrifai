@@ -3,29 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transaksi CV Melca Group</title>
+  <title>Kas Melca</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-        <h1>Keuangan Melca Group</h1>
-    <p>Pencatatan transaksi pasir dan kerikil</p>
-  </header>
-   <main>
-    <h2>Tambah Transaksi</h2>
-    <form id="form">
-      <select id="jenis">
-        <option>Penjualan</option>
-        <option>Pengeluaran</option>
-      </select>
-      <input id="ket" placeholder="Keterangan, contoh: Pasir 1 truk" required>
-      <input id="jumlah" type="number" min="1" placeholder="Jumlah (Rp)" required>
-      <button>Simpan</button>
-    </form>
-    <h2>Daftar Transaksi</h2>
-    <ul id="daftar"></ul>
-    <h3>Uang bersih: <span id="total"></span></h3>
-  </main>
+  <p class="info">Versi contoh, semua datanya dummy. PIN: 123456</p>
+  <main id="app"></main>
+  <div id="lapis" hidden></div>
+  <div id="pesan" role="alert" hidden></div>
+
+  <!-- Urutannya penting: data dulu, lalu laporan, lalu aplikasi -->
+  <script src="data.js"></script>
+  <script src="laporan.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
