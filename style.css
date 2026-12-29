@@ -14,8 +14,7 @@ h1, h2, p { margin: 0; }
 h1 { font-size: 24px; line-height: 1.1; }
 h2 { font-size: 18px; font-weight: 600; }
 [hidden] { display: none !important; }
-.info { padding: 8px 16px; background: var(--tinta); color: #fff; text-align: center; font-size: 16px; }
-#app { max-width: 480px; margin: 0 auto; min-height: calc(100vh - 38px); display: flex; flex-direction: column; }
+#app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 .angka { font-variant-numeric: tabular-nums; }
 .redup { color: var(--redup); }
 .masuk { color: var(--masuk); }
@@ -130,3 +129,48 @@ thead th, .judul { font-weight: 700; }
 .kolom { cursor: pointer; }
 .kolom:hover .alas, .kolom:focus .alas { fill: rgba(22, 40, 45, .07); }
 @media (max-width: 360px) { table { font-size: 15px; } }
+
+/* ===== Tampilan laptop ===== */
+button:hover { filter: brightness(.97); }
+@media (min-width: 900px) {
+  #app { max-width: 1120px; padding: 0 24px 24px; }
+
+  /* PIN: kotak di tengah layar */
+  #app.layar-pin { max-width: none; padding: 0; }
+
+  /* Beranda: tombol di kiri, catatan di kanan */
+  .layar-beranda { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; column-gap: 24px; }
+  .layar-beranda .atas, .layar-beranda .hari { grid-column: 1 / -1; }
+  .layar-beranda .atas { padding: 12px 0 0; }
+  .layar-beranda .hari { width: 420px; margin: 0 auto 12px; }
+  .layar-beranda .mundur { grid-column: 1 / -1; margin: 0 0 14px; }
+  .layar-beranda .menu { grid-column: 1; grid-row: 4; padding: 0; gap: 14px; }
+  .layar-beranda .ringkas { grid-column: 2; grid-row: 4; align-self: start; border-radius: 14px 14px 0 0; }
+  .layar-beranda .daftar { grid-column: 2; grid-row: 4 / 6; margin-top: 78px; border-radius: 0 0 14px 14px; max-height: 480px; overflow: auto; }
+  .menu button { min-height: 116px; padding: 18px; }
+  .menu .jual { min-height: 176px; }
+  .menu .jual b { font-size: 42px; }
+  .menu .jual svg { width: 240px; right: 20px; bottom: 14px; }
+
+  /* Formulir: dua kolom */
+  .kepala { margin-top: 16px; border-radius: 14px 14px 0 0; }
+  .isi { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; align-items: start; padding: 24px 0; }
+  .layar-jual .isi, .layar-keluar .isi, .layar-bayarUtang .isi { background: var(--putih); padding: 24px; }
+  .layar-bayarUtang .isi > p { grid-column: 1 / -1; }
+  .bawah { position: static; border-radius: 0 0 14px 14px; grid-template-columns: 1fr 320px; padding: 16px 24px; }
+  .bawah.satu { grid-template-columns: 320px; justify-content: end; }
+  .layar-utang .daftar { flex: none; border-radius: 0 0 14px 14px; }
+
+  /* Laporan berdampingan, grafik di kiri dan tabel di kanan */
+  .layar-laporan .hari { width: 420px; margin: 12px auto 0; }
+  .layar-laporan .kartu { padding: 22px; }
+  .layar-grafik .isi { grid-template-columns: 1fr; }
+  .layar-grafik .kartu { grid-template-columns: 1.7fr 1fr; column-gap: 32px; padding: 24px; }
+  .layar-grafik .kartu > * { grid-column: 1; }
+  .layar-grafik .kartu > table { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+  .grafik text { font-size: 10px; }
+
+  /* Lembar jadi jendela di tengah */
+  #lapis { align-items: center; }
+  .lembar { border-radius: 18px; max-width: 460px; padding: 24px; }
+}
