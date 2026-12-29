@@ -167,7 +167,10 @@ const tampilan = {
   }
 };
 
-function gambar() { app.innerHTML = tampilan[layar](); }
+function gambar() {
+  app.className = "layar-" + layar; // dipakai CSS untuk susunan layar laptop
+  app.innerHTML = tampilan[layar]();
+}
 function buka(nama) {
   layar = nama;
   pesan.hidden = true;
@@ -209,7 +212,7 @@ function rincian(t) {
 }
 function tombolWa(t) {
   if (t.jenis === "Keluar") return "";
-  const nota = ["CV Melca Group (contoh)", `Nota ${t.no}, ${namaTanggal(t.tanggal)}`, t.jenis === "Jual" ? `${namaItem(t)} x ${rupiah(t.harga)}` : "Bayar utang",
+  const nota = ["CV Melca Group", `Nota ${t.no}, ${namaTanggal(t.tanggal)}`, t.jenis === "Jual" ? `${namaItem(t)} x ${rupiah(t.harga)}` : "Bayar utang",
     `Total ${rupiah(t.total)}`, `Cara bayar: ${t.bayar}`, t.nama && `Nama: ${t.nama}`, t.plat && `Plat: ${t.plat}`].filter(Boolean).join("\n");
   return `<a class="kedua" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(nota)}">Kirim nota lewat WhatsApp</a>`;
 }
@@ -396,6 +399,13 @@ document.addEventListener("change", (e) => {
   if (e.target.id === "foto") ambilFoto(e.target.files[0]);
 });
 document.addEventListener("keydown", (e) => {
+  // Papan angka dan lembar juga bisa dipakai lewat keyboard laptop
+  if (ketikan) {
+    if (/^[\d,]$/.test(e.key) && (e.key !== "," || ketikan.desimal)) return aksi.ketik(e.key);
+    if (e.key === "Backspace") return aksi.ketik("Hapus");
+    if (e.key === "Enter") { e.preventDefault(); return aksi.selesaiKetik(); }
+  }
+  if (e.key === "Escape" && !lapis.hidden) return tutupLembar();
   if (layar === "pin" && /^\d$/.test(e.key)) aksi.ketikPin(e.key);
   if (layar === "pin" && e.key === "Backspace") aksi.ketikPin("Hapus");
   if (e.key === "Enter" && e.target.matches(".kolom")) aksi.pilihBulan(e.target.dataset.nilai);
