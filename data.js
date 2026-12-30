@@ -7,7 +7,7 @@ const PENGGUNA = [
 ];
 const MODAL_AWAL = 10000000; // uang kas saat mulai mencatat (contoh)
 const BARANG = [
-  { nama: "Pasir", harga: 500000, satuan: "rit" },
+  { nama: "Pasir", harga: 55000, satuan: "rit" },
   { nama: "Kerikil", harga: 650000, satuan: "rit" }
 ];
 const KATEGORI = ["Solar", "Gaji pekerja", "Servis alat", "Makan", "Pajak & izin", "Gaji keluarga", "Ambil pribadi", "Lainnya"];
