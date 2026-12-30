@@ -20,3 +20,6 @@ Data disimpan di browser masing-masing (localStorage), belum memakai database.
 
 ## Teknologi
 HTML, CSS, JavaScript, Git, GitHub, GitHub Pages
+
+## Rencana Pengembangan
+Menghubungkan data ke database online.
